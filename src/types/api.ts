@@ -37,10 +37,50 @@ export interface UserProfile {
   updated_at?: string;
 }
 
+export type DocumentProcessingStatus = 'queued' | 'processing' | 'completed' | 'failed';
+
 export interface UserDocument {
   id: string | number;
   user_id: string | number;
   file_url: string;
+  original_filename?: string | null;
+  mime_type?: string | null;
+  processing_status?: DocumentProcessingStatus;
+  queue_job_id?: string | null;
   created_at?: string;
   updated_at?: string;
+}
+
+export interface RagChatSource {
+  documentId: string;
+  chunkIndex: number | null;
+  score: number;
+  excerpt: string;
+  originalFilename: string | null;
+}
+
+export interface RetrievedChunk {
+  documentId: string;
+  chunkIndex: number | null;
+  score: number;
+  content: string;
+  excerpt: string;
+  originalFilename: string | null;
+  fileUrl: string | null;
+  metadata: Record<string, unknown>;
+}
+
+export interface SimilarityRetrievalResult {
+  query: string;
+  topK: number;
+  collectionName: string;
+  aiProvider: string;
+  chunks: RetrievedChunk[];
+}
+
+export interface RagChatResult {
+  answer: string;
+  sources: RagChatSource[];
+  retrieval: SimilarityRetrievalResult;
+  aiProvider: string;
 }

@@ -9,6 +9,13 @@ export async function login(email: string, password: string) {
   return data;
 }
 
+export async function googleAuth(id_token: string) {
+  const { data } = await apiClient.post<ApiResponse<AuthSessionData>>('/auth/google', {
+    id_token,
+  });
+  return data;
+}
+
 export async function register(email: string, password: string) {
   const { data } = await apiClient.post<ApiResponse<{ userId: string | number; email: string }>>(
     '/auth/register',

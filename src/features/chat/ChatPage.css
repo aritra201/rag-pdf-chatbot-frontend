@@ -2,19 +2,33 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  min-height: calc(100vh - 57px);
   min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
 }
 
 .chat-thread {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
   border-right: 1px solid var(--border);
   background: var(--bg);
 }
 
+.chat-thread__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .chat-thread__header {
+  flex-shrink: 0;
   padding: 1.25rem 1.5rem 0.75rem;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
@@ -31,9 +45,17 @@
   font-size: 0.9rem;
 }
 
+.chat-thread__alert {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem 0;
+}
+
 .chat-messages {
   flex: 1;
-  overflow: auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -75,7 +97,41 @@
   white-space: pre-wrap;
 }
 
+.retrieval-details {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+}
+
+.retrieval-details summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.retrieval-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.retrieval-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.retrieval-list li p {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
 .chat-composer {
+  flex-shrink: 0;
   display: flex;
   gap: 0.5rem;
   padding: 0.85rem 1rem;
@@ -96,12 +152,18 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
   padding: 1rem;
   background: var(--surface);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .chat-sidebar__head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -116,6 +178,12 @@
 .sidebar-muted {
   font-size: 0.9rem;
   margin: 0;
+}
+
+.sidebar-hint {
+  font-size: 0.8rem;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .doc-list {
@@ -134,13 +202,76 @@
   background: var(--bg);
 }
 
-.doc-list a {
-  display: block;
+.doc-list__select {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.doc-list__select:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.doc-list__select--active {
+  outline: 2px solid color-mix(in srgb, var(--primary) 50%, transparent);
+  border-radius: 8px;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
+.doc-list__title {
   font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.doc-status {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.doc-status--completed {
+  color: #0d7a45;
+  border-color: #0d7a4533;
+  background: #0d7a4512;
+}
+
+.doc-status--processing,
+.doc-status--queued {
+  color: #9a6700;
+  border-color: #9a670033;
+  background: #9a670012;
+}
+
+.doc-status--failed {
+  color: #b42318;
+  border-color: #b4231833;
+  background: #b4231812;
+}
+
+.doc-list__open {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--primary);
   text-decoration: none;
-  word-break: break-word;
 }
 
 .doc-list time {
@@ -190,16 +321,17 @@
 @media (max-width: 900px) {
   .chat-page {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: minmax(0, 1fr) minmax(120px, 36vh);
   }
 
   .chat-thread {
     border-right: none;
-    min-height: 50vh;
+    min-height: 0;
   }
 
   .chat-sidebar {
     border-top: 1px solid var(--border);
-    max-height: 40vh;
+    min-height: 0;
+    max-height: none;
   }
 }

@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import * as authApi from '../../api/auth';
 import { Alert } from '../../components/Alert';
+import { AuthDivider } from '../../components/AuthDivider';
 import { FormField } from '../../components/FormField';
+import { GoogleSignInSection } from '../../components/GoogleSignInSection';
 import { useAuth } from '../../context/AuthContext';
+import { useGoogleSignIn } from '../../hooks/useGoogleSignIn';
 import { AuthLayout } from '../../layout/AuthLayout';
 import { getErrorMessage } from '../../utils/errors';
 
@@ -11,6 +14,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { applySession } = useAuth();
+  const { signInWithGoogle, googleLoading, googleError, setGoogleError } = useGoogleSignIn();
   const from = (location.state as { from?: string } | null)?.from ?? '/chat';
 
   const [email, setEmail] = useState('');
@@ -18,9 +22,12 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const busy = loading || googleLoading;
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setGoogleError(null);
     setLoading(true);
     try {
       const res = await authApi.login(email.trim(), password);
@@ -37,8 +44,15 @@ export function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Sign in to continue to your documents and chat.">
+    <AuthLayout title="Welcome back" subtitle="Sign in with Google or your email and password.">
       {error ? <Alert variant="error">{error}</Alert> : null}
+      {googleError ? <Alert variant="error">{googleError}</Alert> : null}
+      <GoogleSignInSection
+        disabled={busy}
+        onCredential={(token) => void signInWithGoogle(token)}
+        onError={(message) => setGoogleError(message)}
+      />
+      <AuthDivider />
       <form className="stack" onSubmit={(e) => void handleSubmit(e)}>
         <FormField label="Email" htmlFor="email">
           <input
@@ -48,6 +62,7 @@ export function LoginPage() {
             required
             value={email}
             onChange={(ev) => setEmail(ev.target.value)}
+            disabled={busy}
           />
         </FormField>
         <FormField label="Password" htmlFor="password">
@@ -59,6 +74,7 @@ export function LoginPage() {
             minLength={6}
             value={password}
             onChange={(ev) => setPassword(ev.target.value)}
+            disabled={busy}
           />
         </FormField>
         <div className="row-between">
@@ -66,8 +82,8 @@ export function LoginPage() {
             Forgot password?
           </Link>
         </div>
-        <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
-          {loading ? 'Signing in…' : 'Sign in'}
+        <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
+          {loading ? 'Signing in…' : 'Sign in with email'}
         </button>
       </form>
       <p className="auth-footer">

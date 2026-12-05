@@ -2,21 +2,28 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import * as authApi from '../../api/auth';
 import { Alert } from '../../components/Alert';
+import { AuthDivider } from '../../components/AuthDivider';
 import { FormField } from '../../components/FormField';
+import { GoogleSignInSection } from '../../components/GoogleSignInSection';
+import { useGoogleSignIn } from '../../hooks/useGoogleSignIn';
 import { AuthLayout } from '../../layout/AuthLayout';
 import { getErrorMessage } from '../../utils/errors';
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const { signInWithGoogle, googleLoading, googleError, setGoogleError } = useGoogleSignIn();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const busy = loading || googleLoading;
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setGoogleError(null);
 
     if (password !== confirm) {
       setError('Passwords do not match');
@@ -38,8 +45,18 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthLayout title="Create account" subtitle="We will email you a 6-digit verification code.">
+    <AuthLayout
+      title="Create account"
+      subtitle="Sign up with Google instantly, or register with email and a verification code."
+    >
       {error ? <Alert variant="error">{error}</Alert> : null}
+      {googleError ? <Alert variant="error">{googleError}</Alert> : null}
+      <GoogleSignInSection
+        disabled={busy}
+        onCredential={(token) => void signInWithGoogle(token)}
+        onError={(message) => setGoogleError(message)}
+      />
+      <AuthDivider />
       <form className="stack" onSubmit={(e) => void handleSubmit(e)}>
         <FormField label="Email" htmlFor="email">
           <input
@@ -49,6 +66,7 @@ export function RegisterPage() {
             required
             value={email}
             onChange={(ev) => setEmail(ev.target.value)}
+            disabled={busy}
           />
         </FormField>
         <FormField label="Password" htmlFor="password">
@@ -60,6 +78,7 @@ export function RegisterPage() {
             minLength={6}
             value={password}
             onChange={(ev) => setPassword(ev.target.value)}
+            disabled={busy}
           />
         </FormField>
         <FormField label="Confirm password" htmlFor="confirm">
@@ -71,10 +90,11 @@ export function RegisterPage() {
             minLength={6}
             value={confirm}
             onChange={(ev) => setConfirm(ev.target.value)}
+            disabled={busy}
           />
         </FormField>
-        <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
-          {loading ? 'Creating…' : 'Sign up'}
+        <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
+          {loading ? 'Creating…' : 'Sign up with email'}
         </button>
       </form>
       <p className="auth-footer">

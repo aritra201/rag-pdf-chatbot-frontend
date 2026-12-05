@@ -1,0 +1,47 @@
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 50%),
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, #22d3ee 12%, transparent), transparent 45%),
+    var(--bg);
+}
+
+.auth-layout__panel {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px color-mix(in srgb, #000 12%, transparent);
+}
+
+.auth-layout__brand {
+  display: inline-block;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: 1.25rem;
+}
+
+.auth-layout h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-layout__subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.auth-layout__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

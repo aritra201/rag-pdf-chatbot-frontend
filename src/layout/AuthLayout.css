@@ -5,7 +5,7 @@
   padding: 2rem 1rem;
   background:
     radial-gradient(ellipse at 20% 20%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 50%),
-    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, #22d3ee 12%, transparent), transparent 45%),
+    radial-gradient(ellipse at 80% 0%, color-mix(in srgb, var(--accent-glow) 12%, transparent), transparent 45%),
     var(--bg);
 }
 
@@ -16,7 +16,19 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 20px 50px color-mix(in srgb, #000 12%, transparent);
+  box-shadow: 0 20px 50px var(--shadow);
+}
+
+.auth-layout__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.auth-layout__top .auth-layout__brand {
+  margin-bottom: 0;
 }
 
 .auth-layout__brand {

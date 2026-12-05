@@ -2,8 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import * as chatApi from '../../api/chat';
 import * as documentsApi from '../../api/documents';
 import { Alert } from '../../components/Alert';
-import type { SimilarityRetrievalResult, UserDocument } from '../../types/api';
+import { useAuth } from '../../context/AuthContext';
+import type { PublicUser, SimilarityRetrievalResult, UserDocument } from '../../types/api';
 import { getErrorMessage } from '../../utils/errors';
+import { ChatAvatar } from './ChatAvatar';
+import './ChatAvatar.css';
 import './ChatPage.css';
 
 type ChatMessage = {
@@ -49,6 +52,7 @@ function isIndexing(status?: string): boolean {
 }
 
 export function ChatPage() {
+  const { user } = useAuth();
   const [documents, setDocuments] = useState<UserDocument[]>([]);
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -204,7 +208,7 @@ export function ChatPage() {
               <Alert variant="error">{chatError}</Alert>
             </div>
           ) : null}
-          <Messages messages={messages} sending={sending} threadEndRef={threadEndRef} />
+          <Messages messages={messages} sending={sending} threadEndRef={threadEndRef} user={user} />
         </div>
         <form className="chat-composer" onSubmit={(ev) => void handleSendMessage(ev)}>
           <input
@@ -317,21 +321,20 @@ function Messages({
   messages,
   sending,
   threadEndRef,
+  user,
 }: {
   messages: ChatMessage[];
   sending: boolean;
   threadEndRef: React.RefObject<HTMLDivElement | null>;
+  user: PublicUser | null;
 }) {
   return (
     <div className="chat-messages">
       {messages.map((m) => (
-        <Bubble key={m.id} role={m.role} text={m.text} retrieval={m.retrieval} />
+        <Bubble key={m.id} role={m.role} text={m.text} retrieval={m.retrieval} user={user} />
       ))}
       {sending ? (
-        <Bubble
-          role="assistant"
-          text="Similarity search + generating answer…"
-        />
+        <Bubble role="assistant" text="Similarity search + generating answer…" user={user} />
       ) : null}
       <div ref={threadEndRef} />
     </div>
@@ -342,15 +345,19 @@ function Bubble({
   role,
   text,
   retrieval,
+  user,
 }: {
   role: 'user' | 'assistant';
   text: string;
   retrieval?: SimilarityRetrievalResult;
+  user: PublicUser | null;
 }) {
   return (
-    <div className={`chat-bubble chat-bubble--${role}`}>
-      <span className="chat-bubble__label">{role === 'user' ? 'You' : 'Assistant'}</span>
-      <p>{text}</p>
+    <div className={`chat-message chat-message--${role}`}>
+      <ChatAvatar role={role} user={user} />
+      <div className={`chat-bubble chat-bubble--${role}`}>
+        <span className="chat-bubble__label">{role === 'user' ? 'You' : 'Assistant'}</span>
+        <p>{text}</p>
       {retrieval?.chunks.length ? (
         <details className="retrieval-details">
           <summary>
@@ -371,6 +378,7 @@ function Bubble({
           </ol>
         </details>
       ) : null}
+      </div>
     </div>
   );
 }

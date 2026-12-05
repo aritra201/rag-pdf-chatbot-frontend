@@ -1,4 +1,6 @@
-:root {
+:root,
+[data-theme='light'] {
+  color-scheme: light;
   --bg: #f4f6fb;
   --surface: #ffffff;
   --text: #0f172a;
@@ -6,6 +8,68 @@
   --border: #e2e8f0;
   --primary: #4f46e5;
   --primary-hover: #4338ca;
+  --accent-glow: #22d3ee;
+  --shadow: rgb(0 0 0 / 12%);
+  --input-bg: #ffffff;
+  --bubble-user-bg: color-mix(in srgb, var(--primary) 10%, var(--surface));
+  --bubble-user-border: color-mix(in srgb, var(--primary) 25%, var(--border));
+  --alert-error-bg: #fef2f2;
+  --alert-error-border: #fecaca;
+  --alert-error-text: #991b1b;
+  --alert-success-bg: #ecfdf5;
+  --alert-success-border: #a7f3d0;
+  --alert-success-text: #065f46;
+  --alert-info-bg: #eff6ff;
+  --alert-info-border: #bfdbfe;
+  --alert-info-text: #1e40af;
+  --status-ready-fg: #0d7a45;
+  --status-ready-border: #0d7a4533;
+  --status-ready-bg: #0d7a4512;
+  --status-pending-fg: #9a6700;
+  --status-pending-border: #9a670033;
+  --status-pending-bg: #9a670012;
+  --status-failed-fg: #b42318;
+  --status-failed-border: #b4231833;
+  --status-failed-bg: #b4231812;
+  --field-error: #dc2626;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #141418;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border: #27272a;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --accent-glow: #6366f1;
+  --shadow: rgb(0 0 0 / 45%);
+  --input-bg: #0f0f12;
+  --bubble-user-bg: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  --bubble-user-border: color-mix(in srgb, var(--primary) 35%, var(--border));
+  --alert-error-bg: #2a1215;
+  --alert-error-border: #7f1d1d;
+  --alert-error-text: #fecaca;
+  --alert-success-bg: #0f1f17;
+  --alert-success-border: #14532d;
+  --alert-success-text: #bbf7d0;
+  --alert-info-bg: #0f1729;
+  --alert-info-border: #1e3a8a;
+  --alert-info-text: #bfdbfe;
+  --status-ready-fg: #6ee7b7;
+  --status-ready-border: #065f4633;
+  --status-ready-bg: #065f4620;
+  --status-pending-fg: #fcd34d;
+  --status-pending-border: #92400e33;
+  --status-pending-bg: #92400e20;
+  --status-failed-fg: #fca5a5;
+  --status-failed-border: #7f1d1d33;
+  --status-failed-bg: #7f1d1d20;
+  --field-error: #f87171;
+}
+
+:root {
   font-family:
     'Segoe UI',
     system-ui,

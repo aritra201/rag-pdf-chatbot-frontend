@@ -53,7 +53,6 @@ export function ProfilePage() {
           <dl className="profile-card__grid">
             <ProfileRow label="Name" value={[profile.first_name, profile.last_name].filter(Boolean).join(' ') || '—'} />
             <ProfileRow label="Email" value={profile.email} />
-            <ProfileRow label="Phone" value={profile.phone || '—'} />
             <ProfileRow label="Status" value={profile.status || '—'} />
             <ProfileRow label="Sign-in method" value={profile.auth_provider || '—'} />
             <ProfileRow label="Updated" value={formatDate(profile.updated_at)} />

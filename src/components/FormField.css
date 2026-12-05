@@ -17,7 +17,7 @@
   border: 1px solid var(--border);
   border-radius: 10px;
   font: inherit;
-  background: var(--surface);
+  background: var(--input-bg);
   color: var(--text);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -30,11 +30,11 @@
 }
 
 .field--error input {
-  border-color: #f87171;
+  border-color: var(--field-error);
 }
 
 .field__error {
   margin: 0;
   font-size: 0.8rem;
-  color: #dc2626;
+  color: var(--field-error);
 }

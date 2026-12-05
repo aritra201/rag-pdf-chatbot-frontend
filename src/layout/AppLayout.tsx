@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 import './AppLayout.css';
 
@@ -27,6 +28,7 @@ export function AppLayout() {
           <NavLink to="/profile">Profile</NavLink>
         </nav>
         <div className="app-header__user">
+          <ThemeToggle />
           <span className="app-header__email" title={user?.email}>
             {displayName}
           </span>
